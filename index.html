@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NG CHEATS | Private Admin Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: #07070b;
+        color: #f3f4f6;
+      }
+      .font-display {
+        font-family: 'Barlow Condensed', system-ui, sans-serif;
+      }
+      .font-mono-tabular {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body class="bg-[#07070b] text-[#f3f4f6] antialiased selection:bg-[#ff1e42]/30 selection:text-white">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#07070b]/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3.5 sm:px-6 lg:px-8">
+        <a
+          href="../index.html"
+          class="font-display text-2xl font-extrabold tracking-wider text-white whitespace-nowrap"
+        >
+          NG <span class="text-[#ff1e42]">CHEATS</span>
+        </a>
+
+        <a
+          href="../index.html"
+          class="inline-flex min-h-[40px] items-center rounded-lg border border-white/20 bg-[#0f1018] px-4 py-2 text-xs font-semibold tracking-wide text-white hover:bg-white/10"
+        >
+          Back to Store
+        </a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <!-- Password Gate -->
+      <section id="auth-gate" class="mx-auto max-w-md py-8">
+        <div class="rounded-xl border border-[#00d2ff]/40 bg-[#0f1018] p-7 shadow-2xl">
+          <h1 class="font-display text-3xl font-extrabold tracking-wide text-white">
+            Private <span class="text-[#00d2ff]">Admin Access</span>
+          </h1>
+          <p id="auth-subtitle" class="mt-1.5 text-sm text-gray-400">
+            Enter your admin password to unlock orders and client DMs.
+          </p>
+
+          <form id="auth-form" class="mt-5 space-y-4">
+            <div>
+              <label for="admin-pass" class="mb-1.5 block text-xs font-semibold text-gray-300">
+                Admin Password
+              </label>
+              <input
+                id="admin-pass"
+                type="password"
+                required
+                placeholder="Enter admin password"
+                class="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#07070b] px-3.5 py-2.5 text-sm text-white placeholder:text-gray-500 focus:border-[#00d2ff] focus:outline-none"
+              />
+            </div>
+
+            <div id="confirm-wrap" class="hidden">
+              <label for="admin-pass-confirm" class="mb-1.5 block text-xs font-semibold text-gray-300">
+                Confirm Admin Password
+              </label>
+              <input
+                id="admin-pass-confirm"
+                type="password"
+                placeholder="Re-enter password"
+                class="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#07070b] px-3.5 py-2.5 text-sm text-white placeholder:text-gray-500 focus:border-[#00d2ff] focus:outline-none"
+              />
+            </div>
+
+            <p id="auth-error" class="hidden text-xs font-medium text-[#ff4d6a]"></p>
+
+            <button
+              id="auth-submit"
+              type="submit"
+              class="min-h-[44px] w-full rounded-lg bg-[#ff1e42] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#e01638] cursor-pointer"
+            >
+              Unlock Admin Panel
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section id="admin-workspace" class="hidden">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 class="font-display text-3xl font-extrabold tracking-wide text-white sm:text-4xl">
+              Private Admin <span class="text-[#00d2ff]">Dashboard</span>
+            </h1>
+            <p class="mt-1 text-sm text-gray-400">
+              Manage orders, assign license keys, and reply to client DMs.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="renderAdminData()"
+              class="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#0f1018] px-3.5 py-2 text-xs font-semibold text-gray-200 hover:border-[#00d2ff] hover:text-white cursor-pointer"
+            >
+              Refresh
+            </button>
+            <button
+              type="button"
+              id="lock-btn"
+              class="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#0f1018] px-3.5 py-2 text-xs font-semibold text-gray-200 hover:border-[#ff1e42] hover:text-white cursor-pointer"
+            >
+              Lock Admin
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-6 inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#0f1018] p-1">
+          <button
+            type="button"
+            id="tab-orders"
+            onclick="switchAdminTab('orders')"
+            class="min-h-[38px] rounded-md bg-[#ff1e42] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
+          >
+            Orders (<span id="orders-count">0</span>)
+          </button>
+          <button
+            type="button"
+            id="tab-dms"
+            onclick="switchAdminTab('dms')"
+            class="min-h-[38px] rounded-md px-4 py-1.5 text-xs font-semibold text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer"
+          >
+            Client DMs (<span id="dms-count">0</span>)
+          </button>
+        </div>
+
+        <!-- Orders View -->
+        <div id="orders-view" class="overflow-hidden rounded-xl border border-white/10 bg-[#0f1018]">
+          <div class="border-b border-white/10 bg-[#0a0b10] px-6 py-5">
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div>
+                <span class="block text-xs text-gray-400">Total Orders</span>
+                <span id="stat-total" class="font-mono-tabular text-2xl font-bold text-white">0</span>
+              </div>
+              <div>
+                <span class="block text-xs text-gray-400">Pending Verification</span>
+                <span id="stat-pending" class="font-mono-tabular text-2xl font-bold text-amber-300">0</span>
+              </div>
+              <div>
+                <span class="block text-xs text-gray-400">Verified / Delivered</span>
+                <span id="stat-done" class="font-mono-tabular text-2xl font-bold text-emerald-400">0</span>
+              </div>
+              <div>
+                <span class="block text-xs text-gray-400">Active Revenue</span>
+                <span id="stat-rev" class="font-mono-tabular text-2xl font-bold text-[#00d2ff]">₹0</span>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <input
+                id="order-search"
+                type="text"
+                placeholder="Search Order ID, Name, Discord..."
+                class="min-h-[38px] flex-1 sm:max-w-xs rounded-lg border border-white/15 bg-[#07070b] px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-[#00d2ff] focus:outline-none"
+              />
+              <div class="flex flex-wrap items-center gap-1 rounded-lg border border-white/10 bg-[#07070b] p-1">
+                <button type="button" data-status="All" class="status-filter rounded px-2.5 py-1 text-xs font-semibold bg-[#00d2ff] text-[#07070b] cursor-pointer">All</button>
+                <button type="button" data-status="Pending" class="status-filter rounded px-2.5 py-1 text-xs font-semibold text-gray-400 hover:text-white cursor-pointer">Pending</button>
+                <button type="button" data-status="Verified" class="status-filter rounded px-2.5 py-1 text-xs font-semibold text-gray-400 hover:text-white cursor-pointer">Verified</button>
+                <button type="button" data-status="Delivered" class="status-filter rounded px-2.5 py-1 text-xs font-semibold text-gray-400 hover:text-white cursor-pointer">Delivered</button>
+                <button type="button" data-status="Cancelled" class="status-filter rounded px-2.5 py-1 text-xs font-semibold text-gray-400 hover:text-white cursor-pointer">Cancelled</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="orders-table-wrap" class="p-6 overflow-x-auto"></div>
+        </div>
+
+        <!-- Client DMs View -->
+        <div id="dms-view" class="hidden rounded-xl border border-white/10 bg-[#0f1018] p-6">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-white">Client <span class="text-[#00d2ff]">DM Inbox</span></h2>
+              <p class="text-xs text-gray-400">Live messages sent from the storefront DM Admin widget on this origin.</p>
+            </div>
+            <button
+              type="button"
+              onclick="clearAllDms()"
+              class="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-gray-300 hover:border-[#ff1e42] hover:text-white cursor-pointer"
+            >
+              Clear Thread
+            </button>
+          </div>
+
+          <div id="admin-dm-messages" class="my-4 max-h-[380px] space-y-3 overflow-y-auto rounded-lg border border-white/10 bg-[#08090f] p-4 text-xs"></div>
+
+          <form id="admin-dm-form" class="flex items-center gap-2">
+            <input
+              id="admin-dm-input"
+              type="text"
+              placeholder="Reply as Admin (payment details or license key)..."
+              class="min-h-[42px] flex-1 rounded-lg border border-white/15 bg-[#07070b] px-3.5 py-2 text-xs text-white placeholder:text-gray-500 focus:border-[#00d2ff] focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="min-h-[42px] rounded-lg bg-[#00d2ff] px-5 py-2 text-xs font-semibold text-[#07070b] hover:bg-[#33dcff] cursor-pointer"
+            >
+              Send Reply
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const PASS_HASH_KEY = 'ng_admin_pass_hash';
+      const ORDERS_KEY = 'ng_orders';
+      const DM_KEY = 'ng_dm_messages';
+
+      let isUnlocked = false;
+      let statusFilter = 'All';
+
+      async function sha256(text) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      function initAuthUi() {
+        const hasPass = Boolean(localStorage.getItem(PASS_HASH_KEY));
+        document.getElementById('confirm-wrap').classList.toggle('hidden', hasPass);
+        document.getElementById('auth-subtitle').textContent = hasPass
+          ? 'Enter your admin password to unlock orders and client DMs.'
+          : 'First-time setup: create a private admin password (min 6 characters).';
+        document.getElementById('auth-submit').textContent = hasPass
+          ? 'Unlock Admin Panel'
+          : 'Save Password & Open Admin';
+      }
+
+      document.getElementById('auth-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('auth-error');
+        errEl.classList.add('hidden');
+        const pass = document.getElementById('admin-pass').value;
+        const storedHash = localStorage.getItem(PASS_HASH_KEY);
+
+        if (!storedHash) {
+          const confirmPass = document.getElementById('admin-pass-confirm').value;
+          if (pass.length < 6) {
+            errEl.textContent = 'Create a password with at least 6 characters.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (pass !== confirmPass) {
+            errEl.textContent = 'Passwords do not match.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          localStorage.setItem(PASS_HASH_KEY, await sha256(pass));
+        } else {
+          const enteredHash = await sha256(pass);
+          if (enteredHash !== storedHash) {
+            errEl.textContent = 'Incorrect admin password.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+        }
+
+        document.getElementById('admin-pass').value = '';
+        document.getElementById('admin-pass-confirm').value = '';
+        isUnlocked = true;
+        document.getElementById('auth-gate').classList.add('hidden');
+        document.getElementById('admin-workspace').classList.remove('hidden');
+        renderAdminData();
+      });
+
+      document.getElementById('lock-btn').addEventListener('click', () => {
+        isUnlocked = false;
+        document.getElementById('admin-workspace').classList.add('hidden');
+        document.getElementById('auth-gate').classList.remove('hidden');
+        initAuthUi();
+      });
+
+      window.switchAdminTab = function (tab) {
+        const isOrders = tab === 'orders';
+        document.getElementById('orders-view').classList.toggle('hidden', !isOrders);
+        document.getElementById('dms-view').classList.toggle('hidden', isOrders);
+        document.getElementById('tab-orders').className = isOrders
+          ? 'min-h-[38px] rounded-md bg-[#ff1e42] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer'
+          : 'min-h-[38px] rounded-md px-4 py-1.5 text-xs font-semibold text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer';
+        document.getElementById('tab-dms').className = !isOrders
+          ? 'min-h-[38px] rounded-md bg-[#00d2ff] px-4 py-1.5 text-xs font-semibold text-[#07070b] cursor-pointer'
+          : 'min-h-[38px] rounded-md px-4 py-1.5 text-xs font-semibold text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer';
+      };
+
+      function getOrders() {
+        return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+      }
+
+      function saveOrders(list) {
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+        renderAdminData();
+      }
+
+      function parseAmount(priceStr) {
+        return Number(String(priceStr || '0').replace(/[^0-9]/g, '')) || 0;
+      }
+
+      window.renderAdminData = function () {
+        if (!isUnlocked) return;
+        const orders = getOrders();
+        const msgs = JSON.parse(localStorage.getItem(DM_KEY) || '[]');
+
+        document.getElementById('orders-count').textContent = orders.length;
+        document.getElementById('dms-count').textContent = msgs.length;
+
+        document.getElementById('stat-total').textContent = orders.length;
+        document.getElementById('stat-pending').textContent = orders.filter(
+          (o) => o.status === 'Pending'
+        ).length;
+        document.getElementById('stat-done').textContent = orders.filter(
+          (o) => o.status === 'Verified' || o.status === 'Delivered'
+        ).length;
+        const rev = orders
+          .filter((o) => o.status !== 'Cancelled')
+          .reduce((sum, o) => sum + parseAmount(o.price), 0);
+        document.getElementById('stat-rev').textContent = '₹' + rev.toLocaleString('en-IN');
+
+        const q = document.getElementById('order-search').value.trim().toLowerCase();
+        const filtered = orders.filter((o) => {
+          const matchStatus = statusFilter === 'All' || o.status === statusFilter;
+          const matchQ =
+            !q ||
+            (o.orderId || '').toLowerCase().includes(q) ||
+            (o.customerName || '').toLowerCase().includes(q) ||
+            (o.discordUsername || '').toLowerCase().includes(q) ||
+            (o.panelName || '').toLowerCase().includes(q);
+          return matchStatus && matchQ;
+        });
+
+        const wrap = document.getElementById('orders-table-wrap');
+        if (filtered.length === 0) {
+          wrap.innerHTML = `<p class="py-10 text-center text-sm text-gray-400">No orders found yet.</p>`;
+        } else {
+          wrap.innerHTML = `
+            <table class="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr class="border-b border-white/10 text-gray-400">
+                  <th class="py-2.5 pr-4 font-semibold">Order</th>
+                  <th class="py-2.5 pr-4 font-semibold">Customer</th>
+                  <th class="py-2.5 pr-4 font-semibold">Panel &amp; Plan</th>
+                  <th class="py-2.5 pr-4 font-semibold">Amount</th>
+                  <th class="py-2.5 pr-4 font-semibold">Method</th>
+                  <th class="py-2.5 pr-4 font-semibold">Status</th>
+                  <th class="py-2.5 pr-4 font-semibold">License Key</th>
+                  <th class="py-2.5 text-right font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10">
+                ${filtered
+                  .map(
+                    (o) => `
+                  <tr class="hover:bg-white/[0.02]">
+                    <td class="py-3 pr-4 font-mono-tabular font-bold text-[#00d2ff] whitespace-nowrap">${o.orderId}</td>
+                    <td class="py-3 pr-4">
+                      <span class="block font-semibold text-white">${o.customerName || '-'}</span>
+                      <span class="text-gray-400">Discord: ${o.discordUsername || '-'}</span>
+                    </td>
+                    <td class="py-3 pr-4">
+                      <span class="block font-semibold text-white">${o.panelName}</span>
+                      <span class="text-gray-400">${o.planLabel}</span>
+                    </td>
+                    <td class="py-3 pr-4 font-mono-tabular font-bold text-white whitespace-nowrap">${o.price}</td>
+                    <td class="py-3 pr-4 text-[#00d2ff] font-semibold">${o.method || 'DM Admin'}</td>
+                    <td class="py-3 pr-4">
+                      <select
+                        onchange="updateOrderStatus('${o.orderId}', this.value)"
+                        class="rounded border border-white/15 bg-[#07070b] px-2 py-1 text-xs font-semibold text-white cursor-pointer"
+                      >
+                        ${['Pending', 'Verified', 'Delivered', 'Cancelled']
+                          .map((s) => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`)
+                          .join('')}
+                      </select>
+                    </td>
+                    <td class="py-3 pr-4">
+                      <div class="flex items-center gap-1.5">
+                        <input
+                          id="key-${o.orderId}"
+                          type="text"
+                          value="${o.licenseKey || ''}"
+                          placeholder="Paste license key"
+                          class="font-mono-tabular w-36 rounded border border-white/15 bg-[#07070b] px-2 py-1 text-xs text-white"
+                        />
+                        <button
+                          type="button"
+                          onclick="saveOrderKey('${o.orderId}')"
+                          class="rounded bg-[#00d2ff] px-2.5 py-1 text-xs font-semibold text-[#07070b] hover:bg-[#33dcff] cursor-pointer"
+                        >
+                          Save
+                        </button>
+                      </div>
+                    </td>
+                    <td class="py-3 text-right">
+                      <button
+                        type="button"
+                        onclick="deleteOrder('${o.orderId}')"
+                        class="rounded border border-[#ff4d6a]/40 px-2.5 py-1 text-xs font-semibold text-[#ff4d6a] hover:bg-[#ff1e42] hover:text-white cursor-pointer"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          `;
+        }
+
+        const dmBox = document.getElementById('admin-dm-messages');
+        if (msgs.length === 0) {
+          dmBox.innerHTML = `<p class="py-8 text-center text-gray-400">No DM messages yet.</p>`;
+        } else {
+          dmBox.innerHTML = msgs
+            .map(
+              (m) => `
+              <div class="flex flex-col ${m.sender === 'admin' ? 'items-end' : 'items-start'}">
+                <div class="max-w-[80%] rounded-xl px-3.5 py-2 leading-relaxed break-words ${
+                  m.sender === 'admin'
+                    ? 'bg-[#00d2ff] text-[#07070b] font-medium'
+                    : 'border border-white/10 bg-[#171824] text-gray-100'
+                }">${m.text}</div>
+                <span class="font-mono-tabular mt-1 text-[10px] text-gray-500">${m.sender === 'admin' ? 'Admin' : 'Client'} · ${m.time}</span>
+              </div>`
+            )
+            .join('');
+          dmBox.scrollTop = dmBox.scrollHeight;
+        }
+      };
+
+      window.updateOrderStatus = function (orderId, nextStatus) {
+        const list = getOrders().map((o) =>
+          o.orderId === orderId ? { ...o, status: nextStatus } : o
+        );
+        saveOrders(list);
+      };
+
+      window.saveOrderKey = function (orderId) {
+        const keyVal = document.getElementById('key-' + orderId).value.trim();
+        const list = getOrders().map((o) =>
+          o.orderId === orderId
+            ? { ...o, licenseKey: keyVal, status: keyVal ? 'Delivered' : o.status }
+            : o
+        );
+        saveOrders(list);
+      };
+
+      window.deleteOrder = function (orderId) {
+        saveOrders(getOrders().filter((o) => o.orderId !== orderId));
+      };
+
+      window.clearAllDms = function () {
+        localStorage.removeItem(DM_KEY);
+        renderAdminData();
+      };
+
+      document.getElementById('admin-dm-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('admin-dm-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const msgs = JSON.parse(localStorage.getItem(DM_KEY) || '[]');
+        msgs.push({
+          sender: 'admin',
+          text,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        });
+        localStorage.setItem(DM_KEY, JSON.stringify(msgs));
+        input.value = '';
+        renderAdminData();
+      });
+
+      document.getElementById('order-search').addEventListener('input', renderAdminData);
+      document.querySelectorAll('.status-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          statusFilter = btn.dataset.status;
+          document.querySelectorAll('.status-filter').forEach((b) => {
+            b.className =
+              b === btn
+                ? 'status-filter rounded px-2.5 py-1 text-xs font-semibold bg-[#00d2ff] text-[#07070b] cursor-pointer'
+                : 'status-filter rounded px-2.5 py-1 text-xs font-semibold text-gray-400 hover:text-white cursor-pointer';
+          });
+          renderAdminData();
+        });
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === ORDERS_KEY || e.key === DM_KEY) renderAdminData();
+      });
+
+      initAuthUi();
+    </script>
+  </body>
+</html>
